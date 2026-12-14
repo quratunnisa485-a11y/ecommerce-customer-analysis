@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+.ipynb_checkpoints/
+data/*.parquet
+
+# Dashboard
+dashboard/node_modules/
+dashboard/dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

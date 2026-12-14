@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* dark mode is driven by <html data-theme="dark"> (set by the theme toggle) */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root {
+  color-scheme: light;
+  --plane: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f3f4f6;
+  --ink: #191919;
+  --ink-2: #666666;
+  --ink-3: #8a8a8a;
+  --line: #e7e7e7;
+  --line-strong: #c2c2c2;
+  --accent: #257de0;
+  --accent-soft: #e8f1fc;
+  --good: #006c10;
+  --bad: #c4302f;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --plane: #0b0b0b;
+  --surface: #191919;
+  --surface-2: #222222;
+  --ink: #efefef;
+  --ink-2: #9c9c9c;
+  --ink-3: #7a7a7a;
+  --line: #303030;
+  --line-strong: #474747;
+  --accent: #338ced;
+  --accent-soft: #15273d;
+  --good: #53c556;
+  --bad: #eb6263;
+}
+
+@theme inline {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --color-plane: var(--plane);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  background: var(--plane);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* recharts: no focus outline box around the whole svg */
+.recharts-wrapper *:focus { outline: none; }
+.recharts-surface { overflow: visible; }
+
+/* gentle page entrance */
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.page-enter { animation: rise .35s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .page-enter { animation: none; } }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 8px; border: 2px solid var(--plane); }
+::-webkit-scrollbar-track { background: transparent; }
